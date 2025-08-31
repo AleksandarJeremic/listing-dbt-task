@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_price_changes
+    description: "Derived price drop events from listings event stream."
+    columns:
+      - name: listing_id
+        tests: [not_null]
+      - name: last_modified_ts
+        tests: [not_null]
+      - name: prev_price
+        tests: [not_null]
+      - name: new_price
+        tests: [not_null]
+      - name: drop_abs
+        description: "Absolute drop amount (prev - new), should be > 0."
+      - name: drop_pct
+        description: "Relative drop in (0,1]."

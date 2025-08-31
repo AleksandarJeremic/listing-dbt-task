@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: smg-ch-automotive-interview
+    schema: aleksandar_jeremic_dataset
+    tables:
+      - name: listings
+      - name: users_and_saved_searches

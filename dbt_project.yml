@@ -1,0 +1,29 @@
+name: 'automotive_hw'
+version: '1.0.0'
+config-version: 2
+
+profile: 'automotive_hw'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# handy tunables for “overpriced” logic
+vars:
+  overpriced_pct: 0.20      
+  min_group_size: 5         
+  hp_bucket: 50             
+  year_bucket: 5
+
+models:
+  automotive_hw:
+    +materialized: view
+
+    staging:
+      +tags: ["staging"]
+
+    intermediate:
+      +tags: ["intermediate"]
+
+    marts:
+      +tags: ["marts"]

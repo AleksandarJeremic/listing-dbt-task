@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: fct_price_drop_notifications
+    description: "Users to notify when a listing they follow drops in price."
+    columns:
+      - name: user_id
+        tests: [not_null]
+      - name: listing_id
+        tests: [not_null]
+      - name: drop_ts
+        tests: [not_null]
+
+  - name: rpt_listing_metrics
+    description: "Report metrics per model (avg drop, avg days on platform)."
+    columns:
+      - name: model_key
+        tests: [not_null]
+      - name: avg_price_drop_abs
+        description: ">= 0 expected."
+      - name: avg_days_on_platform
+        description: ">= 0 expected."
+
+  - name: rpt_overpriced_listings
+    description: "Listings priced above peer buckets (model + year + hp)."
+    columns:
+      - name: listing_id
+        tests: [not_null]
+      - name: over_pct
+        description: "Expected > 0 for flagged overpriced."
+      - name: group_listings
+        description: "Peer group size should meet min_group_size var."

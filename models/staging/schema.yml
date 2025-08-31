@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: stg_listings_events
+    description: "Cleaned event stream of listings (1 row per change)."
+    columns:
+      - name: listing_id
+        tests: [not_null]
+      - name: last_modified_ts
+        tests: [not_null]
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['activated','deactivated','removed','draft']
+      - name: price
+        description: "Can be NULL for non-priced states."
+
+  - name: stg_listings_latest
+    description: "Latest snapshot per listing_id."
+    columns:
+      - name: listing_id
+        tests: [not_null, unique]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['activated','deactivated','removed','draft']
+
+  - name: stg_user_searches
+    description: "Parsed user saved searches from JSON."
+    columns:
+      - name: id
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
